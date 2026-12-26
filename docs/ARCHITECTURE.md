@@ -56,8 +56,8 @@ Important maintenance constraint:
 
 - Reads `import.meta.env.PUBLIC_FORMSPREE_ENDPOINT`.
 - Validates email format before submit.
-- Sends `POST` request to Formspree with JSON payload.
-- Handles three UI states: validation error, submit error, and success.
+- Sends `POST` request to Formspree with JSON payload, or opens the visitor's email app if no endpoint is set.
+- Handles four UI states: validation error, submit error, email app opened, and success.
 
 ## Styling System
 

@@ -1,0 +1,59 @@
+---
+/**
+ * Shown at the bottom of every page. The colours are the ones adhillon.net uses
+ * (brand/tokens.css in the portfolio-astro repo).
+ */
+const post = 'https://adhillon.net/blog/i-never-made-these/';
+---
+
+<aside class="never-made" aria-label="About this project">
+  <div class="never-made-inner">
+    <p><strong>Priorcheck never got made.</strong> This site is an idea, not a working product. Someone should build it.</p>
+    <a href={post}>Read about it on my blog</a>
+  </div>
+</aside>
+
+<style>
+  .never-made {
+    background-color: #d3e0d0;
+    color: #000;
+    padding: 28px 24px;
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  .never-made-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .never-made p {
+    flex: 1 1 280px;
+    margin: 0;
+  }
+  .never-made strong {
+    font-weight: 700;
+  }
+  .never-made a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    border-radius: 24px;
+    padding: 0 22px;
+    background-color: #1b6a47;
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .never-made a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .never-made a:focus-visible {
+    outline: 3px solid #000;
+    outline-offset: 3px;
+  }
+</style>

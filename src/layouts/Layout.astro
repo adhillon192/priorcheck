@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import NeverMade from '../components/NeverMade.astro';
 
 export interface Props {
   title?: string;
@@ -50,6 +51,8 @@ const { title = 'Priorcheck — Social Graph Analysis' } = Astro.props;
         Priorcheck &copy; 2025 — Public data. Public accountability.
       </p>
     </footer>
+
+    <NeverMade />
 
     <script is:inline>
       const nav = document.getElementById('main-nav');
