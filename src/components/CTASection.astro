@@ -1,22 +1,32 @@
 ---
-const formspreeEndpoint = import.meta.env.PUBLIC_FORMSPREE_ENDPOINT ?? '';
+const formspreeEndpoint = (import.meta.env.PUBLIC_FORMSPREE_ENDPOINT ?? '').trim();
+// Set PUBLIC_FORMSPREE_ENDPOINT to receive messages through Formspree. Without it,
+// the form opens the visitor's email app with a message to this address, which is
+// the contact address on adhillon.net.
+const contactEmail = 'contact@adhillon.net';
 ---
 
 <section id="waitlist" class="py-24 px-6 bg-surface">
   <div class="max-w-xl mx-auto text-center">
     <h2 class="font-display text-white mb-4" style="font-size:clamp(2.5rem,5vw,4.5rem)">GET EARLY ACCESS.</h2>
     <p class="font-body text-textSecondary mb-8 text-base leading-relaxed max-w-[480px] mx-auto">
-      We're in private beta. Drop your email and be first to find out if they're cringe.
+      This hasn't been built. If you'd use it, or want to build it, drop your email.
     </p>
 
     <!-- Email Form -->
-    <div id="waitlist-form-wrap" class="max-w-[480px] mx-auto" data-formspree-endpoint={formspreeEndpoint}>
-      <form id="waitlist-form" class="flex flex-col sm:flex-row gap-0">
+    <div id="waitlist-form-wrap" class="max-w-[480px] mx-auto" data-formspree-endpoint={formspreeEndpoint} data-email={contactEmail}>
+      <form
+        id="waitlist-form"
+        method="POST"
+        action={formspreeEndpoint || `mailto:${contactEmail}`}
+        class="flex flex-col sm:flex-row gap-0"
+      >
         <input
           id="waitlist-email"
           name="email"
           type="email"
           placeholder="your@email.com"
+          aria-label="Email address"
           class="font-mono text-sm bg-bg border border-muted focus:border-accent outline-none text-white py-3 px-4 flex-1 rounded-none transition-colors"
           required
         />
@@ -30,21 +40,17 @@ const formspreeEndpoint = import.meta.env.PUBLIC_FORMSPREE_ENDPOINT ?? '';
       </form>
       <p id="email-error" class="font-mono text-xs text-accentRed mt-2 text-left hidden">&gt; invalid email address</p>
       <p id="submit-error" class="font-mono text-xs text-accentRed mt-2 text-left hidden">&gt; waitlist submission failed. try again.</p>
+      <p id="email-opened" role="status" class="font-mono text-xs text-accent mt-2 text-left hidden">&gt; your email app should open. press send there to finish.<br />&gt; nothing opened? write to {contactEmail}</p>
     </div>
 
     <!-- Success State -->
     <div id="waitlist-success" class="hidden font-mono text-center">
-      <p class="text-accent text-sm mb-1">&gt; you're on the list.</p>
-      <p class="text-accent text-sm">&gt; we'll be in touch when we launch.</p>
+      <p class="text-accent text-sm">&gt; thanks. your email got through.</p>
       <p class="text-muted text-xs mt-3">no spam. no data sold. we mean it.</p>
     </div>
 
     <p class="font-mono mt-4 text-center text-muted" style="font-size:0.7rem">
       &gt; no spam  //  no data sold  //  revoke anytime
-    </p>
-
-    <p class="font-body text-textSecondary text-sm mt-4 text-center">
-      Join 1,200+ people already on the list.
     </p>
   </div>
 </section>
@@ -58,6 +64,7 @@ const formspreeEndpoint = import.meta.env.PUBLIC_FORMSPREE_ENDPOINT ?? '';
     const successEl = document.getElementById('waitlist-success');
     const errorEl = document.getElementById('email-error');
     const submitErrorEl = document.getElementById('submit-error');
+    const emailOpenedEl = document.getElementById('email-opened');
     const formspreeEndpoint = formWrap.dataset.formspreeEndpoint;
 
     function isValidEmail(email) {
@@ -78,8 +85,12 @@ const formspreeEndpoint = import.meta.env.PUBLIC_FORMSPREE_ENDPOINT ?? '';
         return;
       }
 
+      // No Formspree address set: hand the message to the visitor's email app.
       if (!formspreeEndpoint) {
-        submitErrorEl.classList.remove('hidden');
+        const body = "I'd like to hear about Priorcheck.\r\n\r\nMy email: " + email + "\r\n\r\nSent from the Priorcheck site";
+        errorEl.classList.add('hidden');
+        emailOpenedEl.classList.remove('hidden');
+        window.location.href = 'mailto:' + formWrap.dataset.email + '?subject=' + encodeURIComponent('Priorcheck waitlist') + '&body=' + encodeURIComponent(body);
         return;
       }
 
@@ -94,7 +105,7 @@ const formspreeEndpoint = import.meta.env.PUBLIC_FORMSPREE_ENDPOINT ?? '';
             'Content-Type': 'application/json',
             'Accept': 'application/json'
           },
-          body: JSON.stringify({ email })
+          body: JSON.stringify({ email, _subject: 'Priorcheck waitlist', source: 'priorcheck_waitlist' })
         });
 
         if (!response.ok) {

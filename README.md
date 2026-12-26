@@ -43,11 +43,11 @@ The app runs at `http://localhost:4321` by default.
 
 | Variable | Required | Description |
 | --- | --- | --- |
-| `PUBLIC_FORMSPREE_ENDPOINT` | Yes (for submissions) | Public Formspree endpoint used by the waitlist form in `src/components/CTASection.astro`. |
+| `PUBLIC_FORMSPREE_ENDPOINT` | No | Public Formspree endpoint used by the waitlist form in `src/components/CTASection.astro`. |
 
 Notes:
 - This is a `PUBLIC_` variable and is exposed to browser code. Do not put secrets in it.
-- If it is missing, the waitlist form shows a submission error state and does not send data.
+- If it is missing, the waitlist form opens the visitor's email app with a message to `contact@adhillon.net`.
 
 ## NPM Scripts
 
@@ -83,7 +83,7 @@ Page composition is defined in `src/pages/index.astro`.
 - The analyzer shown in `Hero.astro` is currently a launch-preview interaction.
 - `ANALYZE` and private-account connect buttons direct users to the waitlist section.
 - The old mock scan/results flow is intentionally kept commented in `Hero.astro` for future reactivation.
-- The waitlist form validates email client-side and posts JSON to Formspree.
+- The waitlist form validates email client-side, then posts JSON to Formspree if an endpoint is set.
 
 ## Build and Deployment
 
